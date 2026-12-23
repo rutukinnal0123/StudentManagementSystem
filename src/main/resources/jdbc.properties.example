@@ -1,0 +1,16 @@
+# MySQL 8 JDBC Database Configuration Template
+# Copy this file to jdbc.properties and replace CHANGE_ME with your MySQL password.
+# You can also override values using JVM system properties (e.g., -Ddb.password=...).
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/student_management?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+db.username=root
+db.password=CHANGE_ME
+
+# Connection pool tuning (Apache Commons DBCP2)
+# initialSize=0 allows Tomcat to deploy cleanly even if MySQL starts shortly after.
+db.pool.initialSize=0
+db.pool.maxTotal=15
+db.pool.maxIdle=5
+db.pool.minIdle=0
+db.pool.validationQuery=SELECT 1
