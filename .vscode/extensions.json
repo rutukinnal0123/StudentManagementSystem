@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-maven",
+        "vmware.vscode-spring-boot",
+        "adashen.vscode-tomcat",
+        "cweijan.vscode-mysql-client2"
+    ]
+}

@@ -1,0 +1,15 @@
+target/
+*.war
+*.class
+*.log
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+mysql-local/
+src/main/resources/jdbc.properties
+run.bat
+stop.bat
+
+
