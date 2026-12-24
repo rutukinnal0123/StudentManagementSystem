@@ -1,0 +1,657 @@
+/* ============================================================================
+   Student Management System - Blue & White Academic Theme
+   Built on top of Bootstrap 5.3
+   ============================================================================ */
+
+:root {
+    --sms-navy: #0f2d5e;
+    --sms-navy-dark: #0a2044;
+    --sms-blue: #1d4ed8;
+    --sms-blue-hover: #1e40af;
+    --sms-sky: #eff6ff;
+    --sms-sky-border: #bfdbfe;
+    --sms-bg: #f4f7fb;
+    --sms-card-bg: #ffffff;
+    --sms-text: #1e293b;
+    --sms-muted: #64748b;
+    --sms-border: #e2e8f0;
+    --sms-sidebar-width: 264px;
+    --sms-radius: 14px;
+    --sms-shadow: 0 8px 24px rgba(15, 45, 94, 0.06);
+    --sms-shadow-sm: 0 2px 10px rgba(15, 45, 94, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--sms-bg);
+    color: var(--sms-text);
+    min-height: 100vh;
+}
+
+/* ---------- Buttons & Form Controls ---------- */
+.btn-sms-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+.btn-sms-primary:hover,
+.btn-sms-primary:focus {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.3);
+}
+
+.btn-sms-outline {
+    background-color: #ffffff;
+    border: 1px solid var(--sms-sky-border);
+    color: var(--sms-blue);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sms-outline:hover {
+    background-color: var(--sms-sky);
+    border-color: var(--sms-blue);
+    color: var(--sms-blue-hover);
+}
+
+.form-control,
+.form-select {
+    border-color: #cbd5e1;
+    border-radius: 10px;
+    padding: 0.62rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.form-select {
+    padding-right: 2.35rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.14);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #334155;
+    margin-bottom: 0.38rem;
+}
+
+.required-star {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+/* ---------- Cards ---------- */
+.sms-card {
+    background: var(--sms-card-bg);
+    border: 1px solid var(--sms-border);
+    border-radius: var(--sms-radius);
+    box-shadow: var(--sms-shadow-sm);
+}
+
+.sms-card-header {
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--sms-border);
+    background-color: #ffffff;
+    border-radius: var(--sms-radius) var(--sms-radius) 0 0;
+}
+
+.sms-card-body {
+    padding: 1.4rem;
+}
+
+/* ---------- Auth Pages (Login & Register) ---------- */
+.auth-page {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #dbeafe 0%, #eff6ff 38%, #f4f7fb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-shell {
+    width: 100%;
+    max-width: 980px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(15, 45, 94, 0.14);
+    border: 1px solid rgba(191, 219, 254, 0.7);
+}
+
+.auth-brand-panel {
+    background: linear-gradient(160deg, var(--sms-navy) 0%, #1e40af 100%);
+    color: #ffffff;
+    padding: 2.75rem 2.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-brand-subtitle {
+    color: #bfdbfe;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.auth-brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    right: -70px;
+    bottom: -70px;
+}
+
+.auth-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: #e0ecff;
+}
+
+.auth-feature-dot {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.auth-form-panel {
+    padding: 2.75rem 2.5rem;
+}
+
+.role-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    background: #f1f5f9;
+    padding: 0.35rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.role-tab-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.58rem 0.75rem;
+    border-radius: 9px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.role-tab-btn.active {
+    background: #ffffff;
+    color: var(--sms-blue);
+    box-shadow: 0 2px 8px rgba(15, 45, 94, 0.1);
+}
+
+.register-shell {
+    width: 100%;
+    max-width: 860px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(15, 45, 94, 0.12);
+    border: 1px solid rgba(191, 219, 254, 0.75);
+}
+
+.register-header {
+    background: linear-gradient(135deg, var(--sms-navy) 0%, #1d4ed8 100%);
+    color: #ffffff;
+    padding: 1.85rem 2.25rem;
+}
+
+.password-toggle-btn {
+    border-color: #cbd5e1;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.password-toggle-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.input-group .form-control.has-toggle {
+    border-right: none;
+}
+
+.strength-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-top: 0.45rem;
+}
+
+.strength-bar-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+/* ---------- Admin Layout (Sidebar + Main Area) ---------- */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: var(--sms-sidebar-width);
+    min-width: var(--sms-sidebar-width);
+    background: linear-gradient(180deg, var(--sms-navy) 0%, var(--sms-navy-dark) 100%);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1030;
+    transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+    padding: 1.35rem 1.3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.sidebar-nav {
+    padding: 1.15rem 0.85rem;
+    flex: 1;
+}
+
+.sidebar-section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+    padding: 0.4rem 0.85rem 0.5rem;
+    font-weight: 700;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.94rem;
+    margin-bottom: 0.28rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-footer {
+    padding: 1rem 0.95rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--sms-border);
+    padding: 0.85rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.admin-content {
+    padding: 1.75rem;
+    flex: 1;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1025;
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop.show {
+        display: block;
+    }
+
+    .admin-topbar {
+        padding: 0.8rem 1rem;
+    }
+
+    .admin-content {
+        padding: 1.25rem 1rem;
+    }
+
+    .auth-form-panel {
+        padding: 2rem 1.4rem;
+    }
+}
+
+/* ---------- Student Top Navbar ---------- */
+.student-navbar {
+    background: linear-gradient(90deg, var(--sms-navy) 0%, #1e40af 100%);
+    box-shadow: 0 4px 16px rgba(15, 45, 94, 0.14);
+}
+
+.student-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.student-navbar .nav-link:hover,
+.student-navbar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* ---------- Hero & Stat Cards ---------- */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--sms-navy) 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: var(--sms-radius);
+    padding: 1.65rem 1.85rem;
+    box-shadow: 0 12px 30px rgba(29, 78, 216, 0.18);
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid var(--sms-border);
+    border-radius: var(--sms-radius);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--sms-shadow-sm);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon.blue {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.stat-icon.indigo {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.stat-icon.teal {
+    background: #f0fdfa;
+    color: #0f766e;
+}
+
+.stat-icon.sky {
+    background: #f0f9ff;
+    color: #0369a1;
+}
+
+.stat-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--sms-navy);
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--sms-muted);
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+/* ---------- Tables ---------- */
+.sms-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--sms-border);
+    padding: 0.85rem 0.9rem;
+    white-space: nowrap;
+}
+
+.sms-table tbody td {
+    padding: 0.88rem 0.9rem;
+    vertical-align: middle;
+    border-color: #eef2f6;
+    font-size: 0.91rem;
+}
+
+.sms-table tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+.address-cell {
+    max-width: 210px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.id-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 99px;
+}
+
+.course-pill {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #0f2d5e;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.26rem 0.65rem;
+    border-radius: 8px;
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb 0%, #0f2d5e 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-circle.lg {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 20px rgba(15, 45, 94, 0.22);
+}
+
+/* ---------- Profile Detail Grid ---------- */
+.detail-item {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #eef2f6;
+    height: 100%;
+}
+
+.detail-item.readonly-locked {
+    background: #f1f5f9;
+    border-style: dashed;
+    border-color: #cbd5e1;
+}
+
+.detail-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sms-muted);
+    margin-bottom: 0.28rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.detail-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--sms-text);
+    word-break: break-word;
+}
+
+/* ---------- Empty State & Error Pages ---------- */
+.empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--sms-sky);
+    color: var(--sms-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-card {
+    max-width: 540px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 2.75rem 2.25rem;
+    text-align: center;
+    box-shadow: var(--sms-shadow);
+    border: 1px solid var(--sms-border);
+}
+
+.error-code {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--sms-blue);
+    letter-spacing: -0.04em;
+}
+
+.course-progress-track {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.course-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+    border-radius: 99px;
+}
+
+.app-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.82rem;
+    padding: 1.15rem 1rem;
+    border-top: 1px solid var(--sms-border);
+    background: #ffffff;
+}
